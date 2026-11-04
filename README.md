@@ -2,13 +2,13 @@
 
 Motion Studio MCP turns a creative brief into an editable motion graphic and a rendered MP4. The connected chat model directs the story, composes the scenes, and reviews rendered frames. A local browser engine handles layout, animation, timeline editing, and export. **The same project remains editable after rendering**, including its layers, transitions, and audio clips.
 
-<video src="docs/videos/splitly.mp4" controls muted playsinline width="280"></video>
+**Splitly — product launch, 15 seconds**
 
-[Splitly — product launch, 15 seconds](docs/videos/splitly.mp4)
+https://github.com/user-attachments/assets/689c43a0-3627-4959-8e84-ffaeb10ce5ae
 
-<video src="docs/videos/how-llms-evolved.mp4" controls muted playsinline width="280"></video>
+**How LLMs Evolved — visual explainer, 38 seconds**
 
-[How LLMs Evolved — visual explainer, 38 seconds](docs/videos/how-llms-evolved.mp4)
+https://github.com/user-attachments/assets/e629c7da-7d67-4e9f-89dd-6a011a024f2f
 
 Both examples were generated with Motion Studio MCP at **1080 × 1920**.
 
@@ -37,7 +37,7 @@ npm --prefix studio ci
 node studio/motion-chat-mcp.mjs
 ```
 
-Connect an MCP client that supports Streamable HTTP to **`http://127.0.0.1:3113/mcp`**. For stdio, run `node studio/motion-chat-mcp.mjs --stdio` instead. Keep the server running while a video is being generated.
+Connect an MCP client that supports Streamable HTTP using the address printed when the server starts. `MOTION_CHAT_PORT` selects the server port. For stdio, run `node studio/motion-chat-mcp.mjs --stdio` instead. Keep the server running while a video is being generated.
 
 Open the editable library in a second terminal:
 
@@ -45,7 +45,7 @@ Open the editable library in a second terminal:
 node studio/studio-library-server.js
 ```
 
-Visit **`http://127.0.0.1:3114/`**. New exports are saved in `library/`; editable projects and audio sources are kept in `library/.studio-projects/`. `MOTION_CHAT_OUTPUT` changes the storage directory for both services.
+Open the library address printed in the terminal. New exports are saved in `library/`; editable projects and audio sources are kept in `library/.studio-projects/`. `MOTION_CHAT_OUTPUT` changes the storage directory for both services.
 
 On Windows, install PowerShell 7, then run `motion-studio.cmd` after installing the project dependencies.
 
@@ -68,4 +68,4 @@ Narration and sound effects are optional and run through separate local services
 | Narration | OmniVoice through [VoiceStudio](https://github.com/debpalash/VoiceStudio) | Install the desired model in VoiceStudio, then set `VOICESTUDIO_MODEL` and optionally `VOICESTUDIO_VOICE` in `studio/.env`. The service must support Motion Studio's speech request and return WAV audio. |
 | Sound effects and ambience | [TinyAudio-MF](https://github.com/junxi25liu/TinyAudio) through its local ONNX runner | Replace the synthesis backend in `studio/tinyaudio-worker.py`, retaining its JSON job input and WAV response. `studio/sound-design.js` controls cue placement, duration, and mixing levels. |
 
-VoiceStudio defaults to `http://127.0.0.1:3900`. TinyAudio expects its CPU runner in `studio/.tinyaudio/source/cpu`, official ONNX weights in `studio/.tinyaudio/weights`, and a Python environment in `studio/.tinyaudio/venv`. `TINYAUDIO_HOME` and `TINYAUDIO_PYTHON` select an existing installation. Model runtimes and weights are installed separately.
+Motion Studio connects to VoiceStudio running on the same computer; `VOICESTUDIO_URL` configures its local service endpoint. TinyAudio expects its CPU runner in `studio/.tinyaudio/source/cpu`, official ONNX weights in `studio/.tinyaudio/weights`, and a Python environment in `studio/.tinyaudio/venv`. `TINYAUDIO_HOME` and `TINYAUDIO_PYTHON` select an existing installation. Model runtimes and weights are installed separately.
