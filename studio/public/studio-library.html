@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Motion Studio Library</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root { --surface:#f6f4fa; --panel:#fff; --text:#1b1724; --secondary:#615a70; --border:#ddd7e9; --accent:#5636bc; --accent-text:#fff }
+    @media (prefers-color-scheme:dark) { :root { --surface:#11101a; --panel:#1a1728; --text:#f4f0fc; --secondary:#b4aac8; --border:#343048; --accent:#c2adff; --accent-text:#1b112d } }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--surface); color:var(--text); font:400 15px/1.5 Inter,system-ui,sans-serif }
+    main { max-width:1240px; margin:auto; padding:clamp(32px,6vw,78px) clamp(16px,5vw,56px) 64px }
+    header { margin-bottom:28px }
+    h1 { margin:0; font-size:clamp(33px,5vw,54px); line-height:1.08; letter-spacing:-.055em }
+    #status { color:var(--secondary); margin:10px 0 0 }
+    #videos { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:20px }
+    article { border:1px solid var(--border); border-radius:14px; background:var(--panel); overflow:hidden }
+    video { display:block; width:100%; aspect-ratio:4/3; object-fit:contain; background:#100e17 }
+    .copy { padding:17px 18px 19px }
+    h2 { margin:0; font-size:18px; line-height:1.3; overflow-wrap:anywhere }
+    .details { margin:7px 0 15px; color:var(--secondary); font-size:13px }
+    .actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+    .actions a { color:var(--text); padding:8px 11px; border:1px solid var(--border); border-radius:6px; text-decoration:none; font-weight:600; font-size:13px }
+    .actions .primary { color:var(--accent-text); background:var(--accent); border-color:var(--accent) }
+    .actions a:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+    .actions small { color:var(--secondary) }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Motion Studio Library</h1>
+      <p id="status" role="status">Loading chat exports…</p>
+    </header>
+    <section id="videos" aria-label="Completed chat videos"></section>
+  </main>
+  <script src="/studio-library.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motion Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&family=Lora:wght@700&family=Poppins:wght@700&family=Bebas+Neue&family=Pacifico&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{--bg:#f3efe7;--pn:#fff;--ink:#16131f;--mu:#6d6880;--ln:#d9d3c5;--ac:#6a3dff;--ok:#1a8a4a;--warn:#b26a00;--bad:#c4264a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0c16;--pn:#171424;--ink:#f1ede4;--mu:#9a94b3;--ln:#2b2640;--ac:#8a63ff;--ok:#4cd68a;--warn:#ffb347;--bad:#ff6b8b}}
+:root[data-theme="dark"]{--bg:#0e0c16;--pn:#171424;--ink:#f1ede4;--mu:#9a94b3;--ln:#2b2640;--ac:#8a63ff;--ok:#4cd68a;--warn:#ffb347;--bad:#ff6b8b}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 22px 80px}
+h1{font:800 clamp(30px,5vw,52px)/1.05 Inter,sans-serif;margin:0 0 8px;letter-spacing:-.02em}h1 i{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--ac);margin-left:.06em}
+.sub{color:var(--mu);margin:0 0 24px}a{color:var(--ac)}
+.box{background:var(--pn);border:1px solid var(--ln);padding:16px}
+textarea{width:100%;background:none;border:0;color:var(--ink);font:500 17px/1.5 Inter,sans-serif;resize:vertical;outline:0}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px;min-width:48px}.seg .on{background:var(--ink);color:var(--bg)}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);padding:9px 16px;cursor:pointer}
+button:hover:not(:disabled){background:var(--ink);color:var(--bg)}button:disabled{opacity:.5;cursor:default}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff}.pri:hover:not(:disabled){background:var(--ink);border-color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips button{font-size:12.5px;padding:5px 10px;border-color:var(--ln);color:var(--mu)}
+#msg{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--ac);background:var(--pn)}#msg:empty{display:none}
+ol#steps{list-style:none;margin:20px 0 10px;padding:0;display:flex;gap:18px;flex-wrap:wrap;color:var(--mu);font-size:14px}
+#steps li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--ln);margin-right:8px}
+#steps li.on{color:var(--ink)}#steps li.on::before{border-color:var(--ac);border-top-color:transparent;animation:sp .8s linear infinite}
+#steps li.ok{color:var(--ink)}#steps li.ok::before{background:var(--ac);border-color:var(--ac)}@keyframes sp{to{transform:rotate(1turn)}}
+.bar{height:3px;background:var(--ln);margin-bottom:22px}.bar u{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:var(--pn);border:1px solid var(--ln)}.cv{aspect-ratio:16/9;background:#000;position:relative}.cv canvas{width:100%;height:100%;display:block}
+.sk{background:linear-gradient(100deg,var(--ln) 30%,var(--pn) 50%,var(--ln) 70%);background-size:300% 100%;animation:sh 1.3s linear infinite}@keyframes sh{to{background-position:-300% 0}}
+.meta{padding:12px 14px;display:flex;flex-direction:column;gap:4px}.meta span{color:var(--mu);font-size:13px}.meta em{font-style:normal;font-size:12px;color:var(--ac)}.meta button{align-self:flex-start;margin-top:8px;padding:6px 12px;font-size:13px}
+#studio .top{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap}#studio h2{margin:0;font:800 22px Inter,sans-serif;flex:1}
+.sg{display:grid;grid-template-columns:200px minmax(0,1fr) 320px;gap:16px;align-items:start}
+.lay{display:flex;flex-direction:column;gap:8px;max-height:78vh;overflow:auto}.lay button{display:block;text-align:left;padding:6px;border-color:var(--ln);font-size:12.5px}
+.lay button canvas{width:100%;aspect-ratio:16/9;display:block;background:#000;margin-bottom:4px}.lay button[aria-pressed="true"]{border-color:var(--ac);outline:2px solid var(--ac)}
+.lay button.sp{border-style:dashed}
+@media(min-width:901px){.stage{position:sticky;top:12px;z-index:2}}
+.stage canvas{width:100%;display:block;aspect-ratio:16/9;background:#000;cursor:crosshair}.ctl{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}.ctl input{flex:1;min-width:120px}
+.hint{color:var(--mu);font-size:12.5px;margin:8px 0 0}
+.insp{background:var(--pn);border:1px solid var(--ln);padding:16px}.insp h3{margin:0 0 4px;font:800 16px Inter,sans-serif}.insp p{margin:0 0 10px;color:var(--mu);font-size:13px}
+.insp textarea{border:1px solid var(--ln);padding:8px;font-size:14px;min-height:76px}#ist{margin-top:10px;font-size:13px;color:var(--mu)}
+.side{display:flex;flex-direction:column;gap:12px}.insp label{display:block;font-size:12px;color:var(--mu);margin-top:8px}.insp select,.insp input[type=range],.insp input[type=text]{width:100%}.insp input[type=color]{width:100%;height:30px;border:1px solid var(--ln);background:none;padding:0}.r3{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}.insp select,.insp input[type=text]{background:var(--pn);color:var(--ink);border:1px solid var(--ln);padding:6px;font:400 14px Inter,sans-serif}.ctl button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tgt{display:inline-block;background:var(--ac);color:#fff;font-size:11.5px;font-weight:500;padding:2px 8px;margin-left:6px;vertical-align:middle}
+#rep{margin-top:10px;font-size:12.5px;line-height:1.45}#rep:empty{display:none}#rep .l{padding:3px 0 3px 10px;border-left:3px solid var(--ln);margin:3px 0}
+#rep .ok{border-color:var(--ok)}#rep .fx{border-color:var(--warn);color:var(--warn)}#rep .no{border-color:var(--bad);color:var(--bad)}#rep .rp{color:var(--mu);margin-bottom:6px}#rep b{font-weight:500}
+#stp{margin-top:18px}#stp table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}#stp td,#stp th{border-top:1px solid var(--ln);padding:5px 6px;text-align:left;vertical-align:top}
+#stp .p{color:var(--ok);font-weight:800}#stp .f{color:var(--bad);font-weight:800}#stp .w{color:var(--mu)}#stp .cat td{background:var(--bg);font-weight:800;color:var(--mu)}
+[hidden]{display:none!important}
+#tabs{display:flex;gap:0;margin:0 0 18px;border-bottom:1px solid var(--ln)}#tabs button{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 18px;font-size:15px;color:var(--mu)}#tabs button.on{color:var(--ink);border-bottom-color:var(--ac);font-weight:800}#tabs button:hover:not(:disabled){background:none;color:var(--ink)}
+.fld{margin-top:14px}.fld>b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:6px;font-weight:500}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{font-size:13.5px;padding:7px 12px;border-color:var(--ln)}.opts button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#pres button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:150px;padding:8px 12px;gap:1px}#pres button small{font-size:11.5px;opacity:.75}
+.num{width:96px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);padding:7px 8px;font:500 14px Inter,sans-serif}.num:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.inl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;color:var(--mu);font-size:13px}.inl select{background:var(--pn);color:var(--ink);border:1px solid var(--ln);padding:7px;font:400 14px Inter,sans-serif;max-width:100%}
+.attachments{margin:10px 0}.asset-list:empty,.asset-status:empty{display:none}.asset-list{display:grid;gap:6px;margin-top:8px}.asset-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:8px;padding:6px}.asset-row img{width:44px;height:44px;object-fit:contain;background:var(--pn);border-radius:4px}.asset-row span{flex:1;min-width:90px;overflow-wrap:anywhere;font-size:13px}.asset-row select,.asset-row button{width:auto;padding:4px 6px;font-size:12px}.asset-status{font-size:13px;color:var(--mu);margin-top:6px}
+#psum{margin:0;font-size:13.5px;color:var(--mu)}#psum.bad{color:var(--bad);font-weight:500}#pq[aria-invalid="true"]{outline:2px solid var(--bad);outline-offset:4px}
+#pnote{font-size:13px;color:var(--mu);margin:8px 0 0}#pnote:empty{display:none}
+.pjhead h3{margin:0 0 4px;font:800 20px Inter,sans-serif}#pjn{margin:8px 0}#pjn .l{padding:3px 0 3px 10px;border-left:3px solid var(--warn);margin:3px 0;font-size:12.5px;color:var(--warn)}
+#pjgrid,#sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px;align-items:start}
+.card .cv{max-height:360px}.btns{display:flex;gap:8px;flex-wrap:wrap}.meta .btns button{margin-top:8px}
+#saved{margin-top:40px}#saved h3{margin:0;font:800 18px Inter,sans-serif}#saved .row{margin-top:0}
+#pjbar{margin-bottom:16px}#pjbar .row{margin:0 0 10px}#pjbar .pjb{display:flex;gap:8px;flex-wrap:wrap}#pjbar button{padding:7px 12px;font-size:13px}
+#scs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}#scs button{flex:0 0 150px;padding:5px;text-align:left;font-size:12px;border-color:var(--ln)}#scs button canvas{display:block;background:#000;max-width:100%}#scs button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#scs button[aria-pressed="true"]{border-color:var(--ac);outline:2px solid var(--ac)}
+#pgl{width:100%}#sxs{margin:8px 0 0;font-size:13px;color:var(--mu)}#sxs:empty{display:none}
+#slenrow label{display:block}#slenrow b{float:right;color:var(--ink);font-weight:500}
+@media(max-width:600px){#pres button{min-width:calc(50% - 4px)}}
+@media(max-width:900px){.sg{grid-template-columns:1fr}.lay{flex-direction:row;max-height:none}.lay button{min-width:130px}}
+#archive-controls{margin-top:12px}#archive-clips details{border-top:1px solid var(--ln);padding:8px 0}#archive-clips summary{cursor:pointer}
+.archive-clip-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:8px 0}.archive-clip-fields label{font-size:12px;color:var(--mu)}.archive-clip-fields input{display:block;width:100%;padding:5px;color:var(--ink);background:var(--pn);border:1px solid var(--ln)}.archive-clip-actions{display:flex;gap:8px}.archive-clip-actions button{font-size:12px;padding:4px 8px}
+</style></head><body>
+<main id="make" class="wrap">
+<h1>Motion Studio<i></i></h1><p class="sub">Describe a motion graphic. Get 2, 5 or 10 finished, art-directed demos, or a full multi-scene motion graphic of 10 seconds to 10 minutes in the size you need. Then change anything in the Studio, including the transitions, just by describing it.</p>
+<div id="tabs" role="tablist"><button data-t="d" role="tab">Demos</button><button data-t="p" role="tab">Full motion graphic</button></div>
+<div id="pd"><div class="box"><textarea id="q" rows="3" placeholder="e.g. A launch sting for a coffee brand called Ember, with the transition saying IGNITE"></textarea>
+<div class="row"><div class="seg" id="seg"><button data-n="2">2</button><button data-n="5" class="on">5</button><button data-n="10">10</button></div><button id="go" class="pri">Generate demos</button></div>
+<div class="chips" id="chips"></div></div></div>
+<div id="pjp" hidden><div class="box"><textarea id="pq" rows="4" placeholder="Describe the whole video: what it is for, the mood, and any words you want on screen" aria-label="Describe the motion graphic"></textarea>
+<div class="attachments" id="project-assets"><button type="button">Attach images</button><input type="file" accept="image/*,.svg" multiple hidden aria-label="Project image files"><div class="asset-list"></div><div class="asset-status" role="status"></div></div>
+<div class="chips" id="pchips"></div>
+<div class="fld"><b>Length</b><div class="opts" id="pdur"></div><div class="inl"><label for="pdc">or type seconds (3 to 600)</label><input class="num" type="number" id="pdc" min="3" max="600" step="1" inputmode="decimal"></div></div>
+<div class="fld"><b>Size</b><div class="opts" id="pres"></div><div class="inl" id="pcus" hidden><label for="pw">Width</label><input class="num" type="number" id="pw" min="160" max="7680" step="1" inputmode="numeric"><label for="ph">Height</label><input class="num" type="number" id="ph" min="160" max="7680" step="1" inputmode="numeric"><span>pixels</span></div></div>
+<div class="fld"><b>Look</b><div class="opts" id="pstyle"><button data-s="fresh" class="on">New look from the brief</button><button data-s="demo">Use a saved demo's look</button></div>
+<div class="inl" id="pdemobox" hidden><select id="pdemo" aria-label="Saved demo"></select><label><input type="checkbox" id="pop"> use it as the first scene</label></div><p id="pnote"></p></div>
+<div class="inl"><label for="pdraw">Drawing mode</label><select id="pdraw"><option value="scene">Scene composer</option><option value="workers">Element workers · higher reasoning on retry</option><option value="workers-high">Element workers · higher reasoning</option></select></div>
+<div class="row"><p id="psum"></p><button id="pgo" class="pri">Make motion graphic</button></div></div></div>
+<p class="sub" id="hl" style="margin:14px 0 0;font-size:13px"></p>
+<details class="box" id="mcp-settings" style="margin-top:12px"><summary>Model connection and MCP tools</summary>
+<p class="sub" id="mcp-active"></p>
+<div class="inl"><label for="mcp-url">MCP server URL</label><input id="mcp-url" type="url" placeholder="https://example.com/mcp" style="width:min(100%,340px)">
+<label for="mcp-token">Bearer token (optional)</label><input id="mcp-token" type="password" autocomplete="off"><label for="mcp-transport">Transport</label><select id="mcp-transport"><option value="http">Streamable HTTP</option><option value="auto">Streamable HTTP · auto version</option><option value="sse">Legacy SSE</option></select><button type="button" id="mcp-connect">Connect</button><button type="button" id="mcp-disconnect" hidden>Disconnect</button></div>
+<div id="mcp-tools" hidden><div class="inl"><label for="mcp-tool">Tool</label><select id="mcp-tool"></select>
+<button type="button" id="mcp-select">Test and use as model</button><button type="button" id="mcp-vision">Test images and use</button></div>
+<p class="sub" id="mcp-description"></p><details><summary>Run tool manually</summary>
+<pre id="mcp-schema" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><label for="mcp-args">Tool arguments (JSON)</label><textarea id="mcp-args" rows="3">{}</textarea><button type="button" id="mcp-run">Run tool</button><pre id="mcp-result" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto"></pre></details></div>
+<div class="inl"><button type="button" id="mcp-direct">Use existing API</button><span class="sub" id="mcp-status" role="status"></span></div></details>
+<div id="msg"></div><ol id="steps"></ol><div class="bar"><u id="pg"></u></div><div id="grid"></div><div id="pout" hidden></div>
+<section id="saved" hidden><div class="row"><h3>Saved demos</h3><span id="scount" class="sub" style="margin:0;font-size:13px"></span></div><div id="sgrid"></div></section>
+<section id="stp" class="box" hidden><h3 style="margin:0 0 4px;font:800 16px Inter,sans-serif">Edit self-test</h3><p class="sub" style="margin:0 0 8px;font-size:13px">Runs real edit requests through your model and the full pipeline, then checks that each one actually changed what it asked for. Takes a few minutes.</p>
+<div class="row" style="margin-top:0"><span id="stsum" class="sub" style="margin:0"></span><span><button id="stgo" class="pri">Run self-test</button> <button id="stcp" disabled>Copy report</button></span></div><div class="bar" style="margin:10px 0 0"><u id="stpg"></u></div><div id="sttab"></div></section>
+</main>
+<main id="studio" class="wrap" hidden>
+<div class="top"><button id="back">Back to demos</button><h2 id="stt"></h2><button id="ssave">Save demo</button><button id="undo" disabled>Undo</button></div>
+<div id="pjbar" class="box" hidden><div class="row"><b id="pgt"></b><span class="pjb"><button id="pall" class="pri">Play all</button><button id="sml">◀ Earlier</button><button id="smr">Later ▶</button><button id="sdup">Duplicate scene</button><button id="sdel">Delete scene</button><button id="sexp">Export MP4</button></span></div>
+<div id="scs"></div><div class="ctl"><input type="range" id="pgl" min="0" max="30" step="0.01" value="0" aria-label="Whole video timeline"></div><p id="sxs"></p>
+<div id="archive-controls" hidden><div class="row"><button type="button" id="archive-save" class="pri">Save project changes</button><span id="archive-status" role="status" class="sub"></span></div><details><summary>Audio clips</summary><div id="archive-clips"></div></details></div></div>
+<div class="sg"><div class="lay" id="lay"></div>
+<div><div class="stage"><canvas id="sc" width="960" height="540"></canvas><div class="ctl"><button id="m1" aria-pressed="true">Move</button><button id="m2" aria-pressed="false">Region box</button><button id="pl">Pause</button><input type="range" id="sl" min="0" max="8" step="0.01" value="0" aria-label="Timeline"></div></div>
+<p class="hint">Click a layer to select it. Click while a transition is covering the screen to select the transition. Then describe any change on the right.</p></div>
+<div class="side">
+<div class="insp" id="edp"><h3>Edit with a prompt <span class="tgt" id="tg">Hero</span></h3><p id="edh">Describe anything: new wording, colours, a different transition, a custom animation. Nothing is off limits.</p>
+<textarea id="eq" placeholder="e.g. make it red and say WAKE UP"></textarea>
+<div class="attachments" id="studio-assets"><button type="button">Attach images</button><input type="file" accept="image/*,.svg" multiple hidden aria-label="Studio image files"><div class="asset-list"></div><div class="asset-status" role="status"></div></div>
+<div class="chips" id="ec"></div><div class="row"><span></span><button id="ap" class="pri">Apply edit</button></div><div id="ist"></div><div id="rep"></div></div>
+<div class="insp" id="rp" hidden><h3>Region box</h3><p>Write whatever you want inside the box you drew.</p><textarea id="rq" placeholder="Type text to place, or describe what to draw here"></textarea><div class="row"><button id="rtxt">Place as text</button><button id="rai" class="pri">Generate with AI</button></div><button id="rx" style="margin-top:8px">Clear box</button></div>
+<div class="insp" id="ctrl"><h3>Design</h3><div class="r3"><label>Color<input type="color" id="ecol"></label><label>Size<input type="range" id="esz" min="10" max="320"></label></div><label>Entrance<select id="een"></select></label><label>Loop<select id="elp"></select></label><label>Delay<input type="range" id="eat" min="0" max="8" step="0.1"></label><button id="edel" style="margin-top:10px">Delete element</button></div>
+<div class="insp" id="txp" hidden><h3>Transition</h3><label>Style<select id="txn"></select></label><div class="r3"><label>Color 1<input type="color" id="tc1"></label><label>Color 2<input type="color" id="tc2"></label><label>Color 3<input type="color" id="tc3"></label></div>
+<label>Opening text<input type="text" id="ttx" maxlength="80" placeholder="shown while the screen is covered"></label><label>Closing text<input type="text" id="ttx2" maxlength="80" placeholder="shown on the last frame"></label>
+<label>Show on<select id="twh"><option value="both">start and end</option><option value="open">start only</option><option value="close">end only</option></select></label><label>Duration<input type="range" id="tdu" min="0.4" max="2" step="0.1"></label>
+<div class="row"><button id="tpo">Play open</button><button id="tpc">Play close</button></div></div>
+<div class="insp" id="scn"><h3>Scene</h3><div class="r3"><label>Background<input type="color" id="pbg"></label><label>Text<input type="color" id="pfg"></label><label>Accent<input type="color" id="pac"></label></div><label>Font<select id="fnt"></select></label><label>Background effect<select id="bfx"></select></label><label>Speed<input type="range" id="spd" min="0.5" max="2" step="0.05"></label><div id="slenrow"><label>Scene length <b id="slenv"></b><input type="range" id="slen" min="3" max="30" step="0.1"></label></div>
+<h3 style="margin-top:16px">Add to scene</h3><div class="r3"><select id="aty"><option>Text</option><option>Icon</option><option>Disc</option><option>Ring</option><option>Line</option></select><select id="aic"></select></div><button id="aadd" style="margin-top:8px">Add</button></div>
+</div></div>
+</main>
+<script src="/engine.js"></script><script src="/fit.js"></script><script src="/review.js"></script><script src="/project.js"></script><script src="/mcp.js"></script><script src="/studio-key.js"></script><script src="/narration.js"></script><script src="/app.js"></script><script src="/studio-archive.js"></script><script src="/selftest.js"></script>
+</body></html>

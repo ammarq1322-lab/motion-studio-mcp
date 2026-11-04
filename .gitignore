@@ -1,0 +1,13 @@
+node_modules/
+**/.tinyaudio/
+**/__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+/run/
+/library/*
+!/library/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
