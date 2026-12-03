@@ -69,3 +69,6 @@ Narration and sound effects are optional and run through separate local services
 | Sound effects and ambience | [TinyAudio-MF](https://github.com/junxi25liu/TinyAudio) through its local ONNX runner | Replace the synthesis backend in `studio/tinyaudio-worker.py`, retaining its JSON job input and WAV response. `studio/sound-design.js` controls cue placement, duration, and mixing levels. |
 
 Motion Studio connects to VoiceStudio running on the same computer; `VOICESTUDIO_URL` configures its local service endpoint. TinyAudio expects its CPU runner in `studio/.tinyaudio/source/cpu`, official ONNX weights in `studio/.tinyaudio/weights`, and a Python environment in `studio/.tinyaudio/venv`. `TINYAUDIO_HOME` and `TINYAUDIO_PYTHON` select an existing installation. Model runtimes and weights are installed separately.
+
+
+## This project is licensed under the MIT License
